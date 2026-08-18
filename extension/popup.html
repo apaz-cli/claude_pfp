@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Claude Profile Picture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <h1>Profile picture</h1>
+        <label class="switch">
+          <input type="checkbox" id="enabled" checked />
+          <span>Enabled</span>
+        </label>
+      </header>
+
+      <section class="picker">
+        <div class="preview" id="preview" title="Current picture">
+          <img id="previewImg" alt="" hidden />
+          <span class="preview-empty" id="previewEmpty">none</span>
+        </div>
+        <div class="picker-actions">
+          <button type="button" id="chooseBtn" class="btn primary">Choose image…</button>
+          <button type="button" id="clearBtn" class="btn">Remove</button>
+          <p class="hint" id="pickHint">or drop an image here, or paste one with Ctrl+V</p>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden />
+      </section>
+
+      <section class="field">
+        <label for="imageUrl">Use an image from the web</label>
+        <div class="row">
+          <input type="url" id="imageUrl" placeholder="https://example.com/me.png" spellcheck="false" />
+          <button type="button" id="urlBtn" class="btn">Use</button>
+        </div>
+      </section>
+
+      <section class="field">
+        <label for="mode">What to replace</label>
+        <select id="mode">
+          <option value="auto">My avatar, detected automatically</option>
+          <option value="avatars">Every generated avatar</option>
+          <option value="all">Every avatar on the page</option>
+        </select>
+        <p class="hint" id="modeHint"></p>
+      </section>
+
+      <section class="field">
+        <label>Detected on claude.ai</label>
+        <div class="detected">
+          <p class="hint" id="detectedEmpty">
+            Nothing yet — open or reload claude.ai and the avatar is picked up
+            automatically.
+          </p>
+          <div class="chips" id="chips"></div>
+        </div>
+        <button type="button" id="forgetBtn" class="btn" hidden>Forget and re-detect</button>
+      </section>
+
+      <p class="status" id="status" role="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
